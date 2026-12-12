@@ -1,16 +1,16 @@
-<!-- Секция активации Chara Simulator 2 -->
-<section id="chara-activation-section" style="padding: 40px 16px; display: flex; justify-content: center; font-family: system-ui, -apple-system, sans-serif;">
+<!-- Секция активации Chara Simulator 2 Ultimate Edition -->
+<section id="chara-activation-section">
   <div class="cs2-card">
-    <div class="cs2-badge">CHARA SIMULATOR 2 • V1.1</div>
+    <div class="cs2-badge">CHARA SIMULATOR 2 ULTIMATE EDITION</div>
     <h2 class="cs2-title">Активация доступа</h2>
-    <p class="cs2-subtitle">Введите ключ активации, чтобы начать загрузку сборки для Android</p>
+    <p class="cs2-subtitle">Введите ключ активации, чтобы начать прямую загрузку сборки для Android</p>
 
     <div class="cs2-input-group">
       <input
         type="text"
         id="code-input"
         class="cs2-input"
-        placeholder="Например: CHARA-2026-VIP"
+        placeholder="Например: CHARA-ULTIMATE-2026"
         autocomplete="off"
       />
       <button type="button" id="activate-btn" class="cs2-btn">
@@ -24,28 +24,51 @@
 </section>
 
 <style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    background: radial-gradient(circle at 15% 15%, rgba(168, 85, 247, 0.28), transparent 45%),
+                radial-gradient(circle at 85% 80%, rgba(217, 70, 239, 0.22), transparent 50%),
+                linear-gradient(135deg, #0b0714 0%, #160d29 50%, #090612 100%);
+  }
+
+  #chara-activation-section {
+    min-height: 100vh;
+    padding: 40px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    font-family: system-ui, -apple-system, sans-serif;
+    background: radial-gradient(circle at 20% 20%, rgba(139, 92, 246, 0.25), transparent 45%),
+                radial-gradient(circle at 80% 75%, rgba(192, 38, 211, 0.2), transparent 45%),
+                linear-gradient(135deg, #0e091c 0%, #1a1030 55%, #0c0817 100%);
+  }
+
   .cs2-card {
     width: 100%;
     max-width: 440px;
     padding: 28px 24px;
     border-radius: 20px;
-    background: linear-gradient(145deg, #1b1530 0%, #120f21 55%, #241438 100%);
-    border: 1px solid rgba(168, 85, 247, 0.35);
-    box-shadow: 0 20px 50px rgba(10, 6, 20, 0.65), 0 0 30px rgba(139, 92, 246, 0.14);
+    background: linear-gradient(145deg, rgba(33, 24, 61, 0.92) 0%, rgba(19, 14, 36, 0.95) 55%, rgba(43, 22, 68, 0.92) 100%);
+    border: 1px solid rgba(192, 132, 252, 0.35);
+    box-shadow: 0 24px 60px rgba(5, 3, 12, 0.75), 0 0 36px rgba(139, 92, 246, 0.18);
     color: #f5f3ff;
     box-sizing: border-box;
+    backdrop-filter: blur(10px);
   }
 
   .cs2-badge {
     display: inline-block;
-    padding: 5px 10px;
+    padding: 5px 11px;
     border-radius: 999px;
     font-size: 11px;
     font-weight: 700;
-    letter-spacing: 0.08em;
-    color: #e9d5ff;
-    background: rgba(139, 92, 246, 0.22);
-    border: 1px solid rgba(192, 132, 252, 0.35);
+    letter-spacing: 0.07em;
+    color: #f3e8ff;
+    background: linear-gradient(90deg, rgba(139, 92, 246, 0.35), rgba(217, 70, 239, 0.35));
+    border: 1px solid rgba(216, 180, 254, 0.4);
     margin-bottom: 12px;
   }
 
@@ -61,7 +84,7 @@
     margin: 0 0 20px;
     font-size: 14px;
     line-height: 1.45;
-    color: #b8b0d4;
+    color: #c4bce0;
   }
 
   .cs2-input-group {
@@ -75,7 +98,7 @@
     padding: 13px 15px;
     border-radius: 12px;
     border: 1px solid rgba(196, 181, 253, 0.25);
-    background: rgba(11, 9, 20, 0.75);
+    background: rgba(10, 7, 19, 0.8);
     color: #ffffff;
     font-size: 15px;
     outline: none;
@@ -84,12 +107,12 @@
   }
 
   .cs2-input::placeholder {
-    color: #7c739c;
+    color: #7e759e;
   }
 
   .cs2-input:focus {
-    border-color: #a855f7;
-    box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.22);
+    border-color: #c084fc;
+    box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.25);
   }
 
   .cs2-btn {
@@ -102,7 +125,7 @@
     font-size: 15px;
     font-weight: 600;
     cursor: pointer;
-    box-shadow: 0 10px 24px rgba(124, 58, 237, 0.35);
+    box-shadow: 0 10px 26px rgba(124, 58, 237, 0.4);
     transition: transform 0.15s ease, filter 0.2s ease, opacity 0.2s ease;
   }
 
@@ -125,7 +148,7 @@
     min-height: 20px;
     font-size: 13.5px;
     line-height: 1.4;
-    color: #d8d0f0;
+    color: #ddd6fe;
   }
 
   .cs2-status.is-error {
@@ -137,20 +160,20 @@
   }
 
   .cs2-status.is-info {
-    color: #d8b4fe;
+    color: #e9d5ff;
   }
 
   .cs2-fallback {
     margin-top: 12px;
     padding: 10px 12px;
     border-radius: 10px;
-    background: rgba(255, 255, 255, 0.05);
+    background: rgba(255, 255, 255, 0.06);
     font-size: 12.5px;
-    color: #cfc6ea;
+    color: #d8d0f0;
   }
 
   .cs2-fallback a {
-    color: #e879f9;
+    color: #f0abfc;
     text-decoration: underline;
     font-weight: 600;
   }
@@ -184,11 +207,31 @@
     statusMsg.className = `cs2-status is-${type}`;
   }
 
-  async function triggerFileDownload(url, fileName = "Chara-Simulator-2.apk") {
+  function startDirectDownload(url, fileName) {
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = fileName;
+    link.rel = "noopener noreferrer";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    setStatus("Ключ принят! Загрузка файла началась.", "success");
+    fallbackBox.style.display = "block";
+    fallbackBox.innerHTML = `Если скачивание не пошло автоматически, откройте <a href="${url}" target="_blank" rel="noopener noreferrer">ссылку для загрузки</a>.`;
+  }
+
+  async function triggerFileDownload(url, fileName = "Chara-Simulator-2-Ultimate-Edition.apk") {
     try {
-      setStatus("Код верный! Подготавливаем файл к загрузке...", "info");
+      setStatus("Код верный! Запускаем загрузку...", "info");
       const response = await fetch(url);
       if (!response.ok) throw new Error("Network response was not ok");
+
+      const contentType = response.headers.get("content-type") || "";
+      // Если сервер вернул HTML-страницу предупреждения вместо файла — не скачиваем HTML как APK
+      if (contentType.includes("text/html")) {
+        throw new Error("HTML page returned instead of file");
+      }
 
       const blob = await response.blob();
       const blobUrl = URL.createObjectURL(blob);
@@ -203,18 +246,7 @@
       setTimeout(() => URL.revokeObjectURL(blobUrl), 60000);
       setStatus("Загрузка файла началась!", "success");
     } catch (_) {
-      // Если облако (например, Google Drive) блокирует fetch из-за CORS, запускаем прямой триггер без увода со страницы
-      const link = document.createElement("a");
-      link.href = url;
-      link.download = fileName;
-      link.rel = "noopener noreferrer";
-      document.body.appendChild(link);
-      link.click();
-      link.remove();
-
-      setStatus("Ключ принят! Запущена загрузка файла.", "success");
-      fallbackBox.style.display = "block";
-      fallbackBox.innerHTML = `Если файл не начал скачиваться автоматически, откройте <a href="${url}" target="_blank" rel="noopener noreferrer">прямую ссылку на файл</a>.`;
+      startDirectDownload(url, fileName);
     }
   }
 
@@ -244,7 +276,7 @@
 
       const data = docSnap.data();
       const downloadUrl = data.url;
-      const fileName = data.fileName || "Chara-Simulator-2.apk";
+      const fileName = data.fileName || "Chara-Simulator-2-Ultimate-Edition.apk";
 
       if (!downloadUrl) {
         setStatus("Код найден, но ссылка на файл в базе пока не указана.", "error");
