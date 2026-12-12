@@ -1,19 +1,160 @@
-<!-- Блок ввода кода -->
-<div id="activation-box" style="max-width: 360px; margin: 20px auto; font-family: sans-serif;">
-  <input 
-    type="text" 
-    id="code-input" 
-    placeholder="Введите код активации" 
-    style="width: 100%; padding: 10px; margin-bottom: 10px; box-sizing: border-box;"
-  />
-  <button 
-    id="activate-btn" 
-    style="width: 100%; padding: 10px; cursor: pointer;"
-  >
-    Активировать и скачать
-  </button>
-  <p id="status-msg" style="margin-top: 10px; font-size: 14px;"></p>
-</div>
+<!-- Секция активации Chara Simulator 2 -->
+<section id="chara-activation-section" style="padding: 40px 16px; display: flex; justify-content: center; font-family: system-ui, -apple-system, sans-serif;">
+  <div class="cs2-card">
+    <div class="cs2-badge">CHARA SIMULATOR 2 • V1.1</div>
+    <h2 class="cs2-title">Активация доступа</h2>
+    <p class="cs2-subtitle">Введите ключ активации, чтобы начать загрузку сборки для Android</p>
+
+    <div class="cs2-input-group">
+      <input
+        type="text"
+        id="code-input"
+        class="cs2-input"
+        placeholder="Например: CHARA-2026-VIP"
+        autocomplete="off"
+      />
+      <button type="button" id="activate-btn" class="cs2-btn">
+        <span id="btn-text">Активировать и скачать</span>
+      </button>
+    </div>
+
+    <div id="status-msg" class="cs2-status" aria-live="polite"></div>
+    <div id="fallback-box" class="cs2-fallback" style="display: none;"></div>
+  </div>
+</section>
+
+<style>
+  .cs2-card {
+    width: 100%;
+    max-width: 440px;
+    padding: 28px 24px;
+    border-radius: 20px;
+    background: linear-gradient(145deg, #1b1530 0%, #120f21 55%, #241438 100%);
+    border: 1px solid rgba(168, 85, 247, 0.35);
+    box-shadow: 0 20px 50px rgba(10, 6, 20, 0.65), 0 0 30px rgba(139, 92, 246, 0.14);
+    color: #f5f3ff;
+    box-sizing: border-box;
+  }
+
+  .cs2-badge {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #e9d5ff;
+    background: rgba(139, 92, 246, 0.22);
+    border: 1px solid rgba(192, 132, 252, 0.35);
+    margin-bottom: 12px;
+  }
+
+  .cs2-title {
+    margin: 0 0 6px;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: #ffffff;
+  }
+
+  .cs2-subtitle {
+    margin: 0 0 20px;
+    font-size: 14px;
+    line-height: 1.45;
+    color: #b8b0d4;
+  }
+
+  .cs2-input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .cs2-input {
+    width: 100%;
+    padding: 13px 15px;
+    border-radius: 12px;
+    border: 1px solid rgba(196, 181, 253, 0.25);
+    background: rgba(11, 9, 20, 0.75);
+    color: #ffffff;
+    font-size: 15px;
+    outline: none;
+    box-sizing: border-box;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .cs2-input::placeholder {
+    color: #7c739c;
+  }
+
+  .cs2-input:focus {
+    border-color: #a855f7;
+    box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.22);
+  }
+
+  .cs2-btn {
+    width: 100%;
+    padding: 13px 18px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #7c3aed 0%, #c026d3 100%);
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 10px 24px rgba(124, 58, 237, 0.35);
+    transition: transform 0.15s ease, filter 0.2s ease, opacity 0.2s ease;
+  }
+
+  .cs2-btn:hover:not(:disabled) {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+  }
+
+  .cs2-btn:active:not(:disabled) {
+    transform: translateY(0);
+  }
+
+  .cs2-btn:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+  }
+
+  .cs2-status {
+    margin-top: 14px;
+    min-height: 20px;
+    font-size: 13.5px;
+    line-height: 1.4;
+    color: #d8d0f0;
+  }
+
+  .cs2-status.is-error {
+    color: #fda4af;
+  }
+
+  .cs2-status.is-success {
+    color: #86efac;
+  }
+
+  .cs2-status.is-info {
+    color: #d8b4fe;
+  }
+
+  .cs2-fallback {
+    margin-top: 12px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.05);
+    font-size: 12.5px;
+    color: #cfc6ea;
+  }
+
+  .cs2-fallback a {
+    color: #e879f9;
+    text-decoration: underline;
+    font-weight: 600;
+  }
+</style>
 
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -34,39 +175,94 @@
 
   const input = document.getElementById("code-input");
   const btn = document.getElementById("activate-btn");
+  const btnText = document.getElementById("btn-text");
   const statusMsg = document.getElementById("status-msg");
+  const fallbackBox = document.getElementById("fallback-box");
 
-  btn.addEventListener("click", async () => {
+  function setStatus(text, type = "info") {
+    statusMsg.textContent = text;
+    statusMsg.className = `cs2-status is-${type}`;
+  }
+
+  async function triggerFileDownload(url, fileName = "Chara-Simulator-2.apk") {
+    try {
+      setStatus("Код верный! Подготавливаем файл к загрузке...", "info");
+      const response = await fetch(url);
+      if (!response.ok) throw new Error("Network response was not ok");
+
+      const blob = await response.blob();
+      const blobUrl = URL.createObjectURL(blob);
+
+      const link = document.createElement("a");
+      link.href = blobUrl;
+      link.download = fileName;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+
+      setTimeout(() => URL.revokeObjectURL(blobUrl), 60000);
+      setStatus("Загрузка файла началась!", "success");
+    } catch (_) {
+      // Если облако (например, Google Drive) блокирует fetch из-за CORS, запускаем прямой триггер без увода со страницы
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = fileName;
+      link.rel = "noopener noreferrer";
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+
+      setStatus("Ключ принят! Запущена загрузка файла.", "success");
+      fallbackBox.style.display = "block";
+      fallbackBox.innerHTML = `Если файл не начал скачиваться автоматически, откройте <a href="${url}" target="_blank" rel="noopener noreferrer">прямую ссылку на файл</a>.`;
+    }
+  }
+
+  async function handleActivate() {
     const code = input.value.trim();
+    fallbackBox.style.display = "none";
+    fallbackBox.innerHTML = "";
+
     if (!code) {
-      statusMsg.textContent = "Введите код.";
-      statusMsg.style.color = "orange";
+      setStatus("Сначала введите код активации.", "error");
+      input.focus();
       return;
     }
 
     btn.disabled = true;
-    statusMsg.textContent = "Проверка кода...";
-    statusMsg.style.color = "gray";
+    btnText.textContent = "Проверяем...";
+    setStatus("Проверяем ключ в базе...", "info");
 
     try {
       const docRef = doc(db, "codes", code);
       const docSnap = await getDoc(docRef);
 
-      if (docSnap.exists()) {
-        const downloadUrl = docSnap.data().url;
-        statusMsg.innerHTML = `Код принят! Если скачивание не началось, <a href="${downloadUrl}" target="_blank">нажмите сюда</a>.`;
-        statusMsg.style.color = "green";
-        window.location.href = downloadUrl;
-      } else {
-        statusMsg.textContent = "Неверный код активации.";
-        statusMsg.style.color = "red";
+      if (!docSnap.exists()) {
+        setStatus("Неверный код активации. Проверьте написание.", "error");
+        return;
       }
-    } catch (error) {
-      console.error(error);
-      statusMsg.textContent = "Ошибка соединения с сервером.";
-      statusMsg.style.color = "red";
+
+      const data = docSnap.data();
+      const downloadUrl = data.url;
+      const fileName = data.fileName || "Chara-Simulator-2.apk";
+
+      if (!downloadUrl) {
+        setStatus("Код найден, но ссылка на файл в базе пока не указана.", "error");
+        return;
+      }
+
+      await triggerFileDownload(downloadUrl, fileName);
+    } catch (err) {
+      console.error(err);
+      setStatus("Ошибка при обращении к серверу проверки.", "error");
     } finally {
       btn.disabled = false;
+      btnText.textContent = "Активировать и скачать";
     }
+  }
+
+  btn.addEventListener("click", handleActivate);
+  input.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") handleActivate();
   });
 </script>
